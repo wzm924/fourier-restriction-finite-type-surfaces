@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the preprint listed below. The PDF matches the Zenodo deposit."
+title: "Sharp L^p–L^2 Fourier restriction estimates for smooth surfaces of finite type in R³"
+authors:
+  - family-names: Wang
+    given-names: Ziming
+    orcid: "https://orcid.org/0009-0006-0071-3395"
+    affiliation: "Beijing University of Posts and Telecommunications"
+url: "https://wzm924.github.io/fourier-restriction-finite-type-surfaces/"
+preferred-citation:
+  type: unpublished
+  title: "Sharp L^p–L^2 Fourier restriction estimates for smooth surfaces of finite type in R³"
+  authors:
+    - family-names: Wang
+      given-names: Ziming
+      orcid: "https://orcid.org/0009-0006-0071-3395"
+      affiliation: "Beijing University of Posts and Telecommunications"
+  year: 2026
+  doi: "10.5281/zenodo.25472510"
+  url: "https://wzm924.github.io/fourier-restriction-finite-type-surfaces/"
+  notes: "Preprint, 21 December 2026"

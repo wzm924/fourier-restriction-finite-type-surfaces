@@ -1,0 +1,1434 @@
+\documentclass[11pt,twoside,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{anysize,mathrsfs,txfonts,latexsym,indentfirst}
+\usepackage{color,booktabs,graphicx}
+\usepackage[expansion=false]{microtype}
+\usepackage[unicode,hyperfootnotes=false]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+linktoc=all,pdfauthor={Ziming Wang},pdftitle={Sharp L\unichar{7510}--L\unichar{178} Fourier restriction estimates for smooth surfaces of finite type in \unichar{8477}\unichar{179}}}
+\allowdisplaybreaks
+\textwidth=15cm
+\textheight=24.129cm
+\oddsidemargin=0.46cm
+\evensidemargin=0.46cm
+\topmargin=-15.36449pt
+\headheight=12pt
+\headsep=25pt
+\setlength{\parindent}{17pt}
+\setlength{\emergencystretch}{1.8em}
+\setcounter{tocdepth}{2}
+\pagestyle{myheadings}
+\raggedbottom
+\markboth{\normalfont\footnotesize\scshape Ziming Wang}
+{\normalfont\footnotesize\scshape Sharp Fourier Restriction for Surfaces of Finite Type}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\normalfont(\theenumi)}
+\renewcommand{\theenumii}{\alph{enumii}}
+\renewcommand{\labelenumii}{\normalfont(\theenumii)}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\lesssim}
+\newcommand{\ph}{\phi}
+\newcommand{\T}{\mathcal T}
+\newcommand{\N}{\mathcal N}
+\DeclareMathOperator{\ord}{ord}
+
+\begin{document}
+\title{\bfseries\Large Sharp $L^p$--$L^2$ Fourier restriction estimates
+\mbox{for smooth surfaces of finite type in $\R^3$}%
+\footnotetext{\hspace{-0.35cm}2020 \textit{Mathematics Subject Classification}. Primary 42B10. Secondary 42B20.\endgraf
+\textit{Key words and phrases.} Fourier restriction, finite type surfaces, Newton polyhedra, flat perturbations, endpoint estimates.}}
+\author{Ziming Wang\thanks{E-mail: \texttt{Zimingwang@bupt.edu.cn}.}}
+\date{}
+\maketitle
+\vspace{-0.8cm}
+\begin{center}
+\begin{minipage}{13cm}
+\small\textbf{Abstract}\quad
+We remove Condition~(R) from the local Fourier restriction theorem of Ikromov and M\"uller
+\cite[p.~10, Theorem~1.7]{IM1} for smooth surfaces of finite type in $\R^3$. For a smooth density
+positive at the base point, the $L^p(\R^3)\to L^2$ restriction estimate holds
+if and only if $p'\ge2(1+h^r)$, where $h^r$ is the restriction height. This settles M\"uller's
+question \cite[Section~6, Problem~8]{problem} on flat perturbations of $(y-u^m)^n$, including the endpoint.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+\section{Introduction}\label{intro}
+\subsection{Background and motivation}
+Let $S\subset\R^3$ be the graph of a smooth real function $\ph(u,y)$ on a neighborhood $U$ of zero,
+with $\ph(0)=0$ and $\nabla\ph(0)=0$. We assume that $S$ is of finite type at the origin, so some
+higher derivative of $\ph$ there is nonzero.
+Let $d\sigma$ denote surface measure. For $0\le\rho\in C_c^\infty(S)$, we ask for which $p$ the estimate
+\begin{equation}\label{restriction}
+\left(\int_S|\widehat F|^2\rho\dd\sigma\right)^{1/2}
+\le C_{p,\rho}\norm F_{L^p(\R^3)},\quad F\in\mathcal S(\R^3),
+\end{equation}
+holds. When $\rho(0)>0$, Ikromov and M\"uller showed that $p'\ge2(1+h^r)$ is necessary, where $h^r$ is the
+restriction height \cite[Theorem 1.8]{IM1}. They proved the endpoint in adapted linear coordinates
+\cite[Theorem 1.7]{adaptrest} and, in the remaining case, under Condition~(R)
+\cite[Theorem 1.7]{IM1}, \cite{IM2,book}. We prove the endpoint without this condition.
+
+Condition~(R), stated precisely before Theorem~\ref{main}, requires certain formal roots to persist
+with their multiplicities after a flat correction. It holds for real analytic phases.
+To see what can go wrong in the smooth case, let $e(u)=\exp(-1/u^2)$ for $u\ne0$ and $e(0)=0$.
+The phases $(y-u^2)^2$ and $(y-u^2)^2+e(u)$ have the same Taylor series, yet the second is
+strictly positive for $u\ne0$ \cite[p.~333]{survey}, \cite[p.~149]{Seeger}.
+In this example both the Gaussian curvature and the density
+$|\det D^2\ph|^{1/4+\varepsilon}$ in Li's restriction theorem \cite[Theorem 1.2]{Li} vanish at zero.
+For flat perturbations of the hyperbolic paraboloid and related estimates, see \cite{BMV,CS}.
+
+For integers $m,n\ge2$, M\"uller \cite[Section~6, Problem~8]{problem} asked whether the sharp range
+for $(y-u^m)^n$ persists under every smooth perturbation flat at zero. For the more general family in
+Corollary~\ref{model}, Li, Wang and Wang \cite[Theorems 1.1--1.3 and Corollary 1.1]{LWW} proved the sharp
+necessary condition and sufficiency for all $p$ strictly below the endpoint.
+
+\subsection{Main results}
+For a finite-type germ $G$ with Taylor coefficients $G_{ij}$, write
+$$
+\begin{aligned}
+\T(G)&=\{(i,j):G_{ij}\ne0\},\quad
+\N(G)=\operatorname{conv}\left(\T(G)+[0,\infty)^2\right),\\
+d(G)&=\min\{r:(r,r)\in\N(G)\},\quad H=h(\ph)=\sup_{\kappa} d(\ph\circ\kappa),
+\end{aligned}
+$$
+where $\kappa$ ranges over smooth changes of coordinates fixing zero. The smallest face containing
+$(d(G),d(G))$ is the principal face of $G$. Coordinates attaining $H$ are called adapted.
+Such coordinates exist by \cite[Theorem 5.1]{adapt}. See also \cite[Theorem 1.2]{Greenblatt}.
+
+If some linear coordinates are adapted, set $h^r=H$. Otherwise maximize $d=d(\ph)$ over linear changes.
+Up to interchanging the variables, the principal face is a compact edge on $i+mj=(1+m)d$,
+and a principal root jet $\psi$ gives adapted coordinates $(u,v)$
+\cite[Theorem 5.1 and Corollary 5.2]{adapt}, \cite[Sections 1--2]{IM1}. Thus
+$$
+v=y-\psi(u),\quad \psi(u)=c_*u^m+O(u^{m+1}),\quad c_*\ne0,\quad m\in\Z,\quad m\ge2.
+$$
+The term $z\psi(u)$ in $xu+zy=xu+zv+z\psi(u)$ accounts for $m$ in the restriction height. With
+$$
+F(u,v)=\ph(u,\psi(u)+v),\quad n_b=\min_{(i,j)\in\T(F)}(i+bj)\quad (b\ge m),
+$$
+the formula of Ikromov and M\"uller \cite[(1.11) and Remark 1.3]{IM1} reads
+\begin{equation}\label{height}
+1+h^r=\sup_{m\le b<\infty}\frac{1+m+n_b}{1+b}.
+\end{equation}
+Indeed, the shear $y=v+c_*u^m$ preserves $(1,m)$-homogeneity and is invertible.
+Higher terms have larger weight, so $n_m=(1+m)d$.
+Each compact edge with normal $(1,b)$, $b>m$, contributes the quotient in \eqref{height}.
+While a vertex $(J,K)$ minimizes $i+bj$, the quotient equals
+$K+(1+m+J-K)/(1+b)$ and is monotone. The limit at infinity is the least vertical exponent.
+Since $H=\sup_{b\ge m}n_b/(1+b)$ in adapted coordinates (Section~\ref{geometry}), $Q=2(1+h^r)$ satisfies
+\begin{equation}\label{scale}
+Q/2\ge d+1,\quad Q/2\ge H,\quad
+(1+b)/2-(1+m+n_b)/Q\ge0\quad(b\ge m).
+\end{equation}
+
+\noindent\textbf{Condition (R) of Ikromov and M\"uller} \cite[pp.~9--10]{IM1}.
+In the case where no linear coordinates are adapted, fix the principal root jet $\psi$ above.
+On either half-axis, a function is fractionally smooth in $u$ if it becomes smooth across $t=0$
+after the substitution $u=\sigma t^q$, where $\sigma=\pm1$, $t>0$ and $q$ is a positive integer.
+For a function of $(u,y)$ the smoothness is joint in $(t,y)$. A function is flat at zero if
+it vanishes there to every order.
+
+Let $f$ be real and fractionally smooth, and write $g(t)=f(\sigma t^q)$. If $\psi$ is a polynomial
+of degree $D$, require $\ord_t(g(t)-\psi(\sigma t^q))>qD$, with order $+\infty$ for a flat
+difference. Otherwise require $g(t)-\psi(\sigma t^q)$ to be flat. Set
+$G(t,w)=\ph(\sigma t^q,g(t)+w)$ and let $M=\min\{j:(i,j)\in\T(G)\}$, the least power of $w$
+in the Taylor series of $G$. Condition~(R) requires that for every such $f$ on each half-axis
+there exist a real fractionally smooth $\widetilde f$ and a fractionally smooth $\widetilde\ph$
+such that, locally on that side,
+$$
+\ph(u,y)=(y-\widetilde f(u))^M\widetilde\ph(u,y),\quad
+\widetilde f(u)-f(u)=O(|u|^N)\quad\text{for every }N\ge1.
+$$
+For $\ph(u,y)=(y-u^2)^2+e(u)$, taking $f(u)=\psi(u)=u^2$ gives $G(t,w)=w^2+e(\sigma t)$
+for $q=1$. Thus $M=2$, but no real root $\widetilde f$ exists for $u\ne0$.
+Our main theorem includes such phases.
+
+\begin{theorem}\label{main}
+For every smooth finite-type graph as above there is a neighborhood of the origin on $S$ on which
+\eqref{restriction} holds for every such $\rho$ and every $1\le p\le\infty$ with
+$$
+p'\ge 2(1+h^r).
+$$
+If $\rho(0)>0$, this condition is necessary. In particular no factorization assumption on the smooth germ is
+required.
+\end{theorem}
+
+For the following family we can compute the critical extension exponent $q=p'$ explicitly.
+\begin{corollary}\label{model}
+Let $m,n\ge2$ and $0\le k<n$ be integers. Suppose $a(0,0)\ne0$, $\psi_0(u)=c u^m+O(u^{m+1})$ with $c\ne0$, and
+$a,\psi_0,R$ are real and smooth with $R$ flat at the origin. For
+$$
+\ph(u,y)=u^k a(u,y)(y-\psi_0(u))^n+R(u,y)
+$$
+the sharp local $L^2$ extension range is
+$$
+q\ge\max\{2+2(k+mn)/(m+1),\,2n\}.
+$$
+\end{corollary}
+Taking $k=0$, $a=1$ and $\psi_0(u)=u^m$ answers M\"uller's Problem~8. For either $(y-u^2)^2$ or
+$(y-u^2)^2+e(u)$, the patch $|u|\le r$, $|y-u^2|\le r^2$ has parameter area $4r^3$ and lies in a box
+of dimensions $O(r)\times O(r^2)\times O(r^4)$. Testing on this patch gives $q\ge2(1+2+4)/3=14/3$,
+and Corollary~\ref{model} gives the estimate at $q=14/3$.
+
+Write $q_k$ for the lower endpoint in Corollary~\ref{model}. Near the root, rescaling $|u|\sim r$
+as in \cite[Section 5]{LWW} gives the factor
+$$
+r^{\theta(q)},\quad \theta(q)=\frac{1+m}2-\frac{1+m+k+mn}{q},\quad \theta(q_k)\ge0.
+$$
+The square function estimate \eqref{LP} sums the pieces even when $\theta(q_k)=0$.
+The strip estimates in \cite[Propositions 2.1 and 3.1]{LWW} require $q>2n$ for $n\ge3$
+and $q>14/3$ for $n=2$. They therefore suffice for $n\ge3$ with $n<m+1+k$, and for $n=2$
+with $(m,k)\ne(2,0)$. It remains to prove the strip estimates at $q=2n$ and $q=14/3$,
+respectively.
+
+We refine the arguments of \cite[Sections 2--3]{LWW}. In the first case, pairing transverse shells
+of widths $\delta\le\Delta$ gives a gain $(\delta/\Delta)^\varepsilon$. In the second, we group pairs
+by their horizontal and slope differences.
+
+In the absence of adapted linear coordinates, failure of Condition~(R) gives a formal multiple root
+on one side. This root controls stationarity on both sides. Suppose the adapted principal face
+is a compact edge with face polynomial $P$. At a real stationary point $c$ with $P(c)\ne0$,
+the order $B=\ord_c(P-P(c))$ satisfies $2B\le Q$ when $Q<12$. For $Q\ge12$ we use a space
+curve estimate.
+
+\subsection{Organization}
+Section~\ref{geometry} treats necessity and formal roots. Sections~\ref{sec:endpoints} and~\ref{outer}
+give the strip estimates and the initial annulus estimate. Sections~\ref{three} and~\ref{finite}
+complete the proof for $d\ge2$.
+
+\subsection{Notation}
+We use the following notation throughout the paper.
+\begin{itemize}
+\item For $X=(x,z,t)\in\R^3$ we use the Fourier transform $\widehat F(\xi)=\int_{\R^3}e^{-iX\cdot\xi}F(X)\dd X$. We write $p'$ for the conjugate exponent of $p$, with $1/\infty=0$.
+\item For a bounded measurable set $D\subset\R^2$ and a smooth real phase $P$, we write $E_{P,D}f(x,z,t)=\int_D e^{i(xu+zy+tP(u,y))}f(u,y)\dd u\dd y$. We use Lebesgue measure for both norms in the extension estimates.
+\item We denote the indicator of $D$ by $\ind_D$ and the order of vanishing at $c$ by $\ord_c$, allowing the value $+\infty$.
+\item We write $A\la B$ if $A\le CB$ and $A\sim B$ if $A\la B$ and $B\la A$. The constants may depend on the germ, the fixed patches and the exponents, but are independent of the small scales.
+\end{itemize}
+
+\section{Duality and the geometry of formal roots}\label{geometry}
+
+\subsection{Duality and the necessary exponent}
+The case of adapted linear coordinates follows from \cite[Theorem 1.7]{adaptrest}. On a bounded patch $U$, let
+$R$ denote restriction in graph coordinates. Set
+$$
+w=\rho(u,y,\ph(u,y))\sqrt{1+|\nabla\ph|^2},\quad
+R^*h=E_{\ph,U}(wh),\quad
+\norm{wh}_2\le\norm w_\infty^{1/2}\norm h_{L^2(w)}.
+$$
+Conversely, if $w\ge c_0>0$ on $U_0\subset U$ and $f$ is supported in $U_0$, then
+$$
+h|_{U_0}=f/w,\quad R^*h=E_{\ph,U}f,\quad
+\norm h_{L^2(w)}^2=\int_{U_0}|f|^2/w\le c_0^{-1}\norm f_2^2 ,
+$$
+with $h=0$ outside $U_0$. This gives the unweighted bound by duality for $1<p<\infty$. At $p=1$ use
+$\norm{E_{\ph,U}f}_\infty\le|U|^{1/2}\norm f_2$. At $p=\infty$ let $A=E_{\ph,U}f$, smooth by boundedness of
+the patch. For $0\le\chi_R\le1$ smooth, compactly supported and equal to one on $|X|\le R$, test
+\eqref{restriction} against $h$ with $F=\chi_R A/(|A|^2+\varepsilon^2)^{1/2}$. Then
+$$
+\int \chi_R\frac{|A|^2}{(|A|^2+\varepsilon^2)^{1/2}}\,dX
+\le C_{\rho} c_0^{-1/2}\norm f_2 .
+$$
+Monotone convergence as $\varepsilon\downarrow0$ and then exhaustion by balls give the $L^1$ bound.
+
+To recover \cite[Theorem 1.8]{IM1} when no linear coordinates are adapted, fix $b\ge m$ finite and set, for
+small $\lambda>0$,
+$$
+\begin{aligned}
+D_\lambda&=\{|u|\le\lambda,\ |y-\psi(u)|\le\lambda^b\}\subset U_0,\\
+\mathcal B_\lambda&=\{|x|\le c\lambda^{-1},\quad
+|z|\le c\lambda^{-m},\ |t|\le c\lambda^{-n_b}\}.
+\end{aligned}
+$$
+Taylor expansion of $F(u,v)$ to ordinary order $L>n_b$ gives on $D_\lambda$
+$$
+|y|\la\lambda^m,\quad
+|\ph|\la_b \sum_{\substack{(i,j)\in\T(F)\\i+j\le L}}\lambda^{i+bj}
++\lambda^{L+1}\la_b\lambda^{n_b}.
+$$
+Choose $c=c(b)>0$ so $|xu+zy+t\ph|\le\pi/3$ on the product. Since $\Re
+E_{\ph,U}\ind_{D_\lambda}\ge|D_\lambda|/2$ on $\mathcal B_\lambda$,
+$$
+\begin{aligned}
+\lambda^{1+b-(1+m+n_b)/p'}
+&\la_b |D_\lambda|\,|\mathcal B_\lambda|^{1/p'}\\
+&\le 2\norm{E_{\ph,U}\ind_{D_\lambda}}_{p'}
+\la \norm{\ind_{D_\lambda}}_2=2\lambda^{(1+b)/2}.
+\end{aligned}
+$$
+Letting $\lambda\downarrow0$ for each $b$ gives $p'\ge2(1+m+n_b)/(1+b)$, hence $p'\ge Q$ by \eqref{height}.
+For sufficiency we need only $L^2\to L^Q$, by interpolation with $L^\infty$. Invertible ambient affine changes
+cost fixed constants. All nonlinear changes below retain the original linear phase.
+
+\begin{proof}[Proof of Corollary~\ref{model}]
+The initial polynomial and its distance are
+$$
+a(0,0)u^k(y-cu^m)^n,\quad
+d=\frac{k+mn}{m+1},\quad
+d-\frac{k+n}{2}=\frac{(m-1)(n-k)}{2(m+1)}>0,\quad d<n.
+$$
+If $y$ involves both new coordinates after a linear change, the lowest homogeneous term $a(0,0)u^k y^n$ has
+minimum exponent at most $k$ in each variable. Its segment contains the midpoint, giving distance at most
+$(k+n)/2$. Otherwise the support contains $(k,n),(k+mn,0)$ up to interchange, giving distance at most $d$. The
+shear by $\psi_0$ gives the adapted quadrant at $(k,n)$ by the unbounded face criterion \cite{adapt}.
+
+For any such principal jet the lowest ordinary term after shearing is $a(0,0)u^kv^n$. Hence
+$$
+n_b\le k+bn,\quad
+\frac{1+m+n_b}{1+b}\le n+\frac{1+m+k-n}{1+b}
+\le\max\{1+d,n\}.
+$$
+This proves sufficiency by Theorem~\ref{main}. Conversely take $\psi_0$ in $D_\lambda$. For fixed $b$ and
+integer $L>k+bn$, flatness gives
+$$
+\sup_{D_\lambda}|\ph|\la_b\lambda^{k+bn}+\lambda^L,
+\quad q\ge\frac{2(1+m+k+bn)}{1+b}.
+$$
+Take $b=m$ and $b\to\infty$ as in \cite[Section 5.6]{LWW}.
+\end{proof}
+
+\subsection{Reduction to a formal multiple root}
+Fix a principal root jet in the absence of adapted linear coordinates. On either half-axis write $u=\sigma
+t^q$, where $\sigma=\pm1$, $t>0$ and $q$ is a positive integer. A fractionally smooth real function $f$ there
+has the form $f(\sigma t^q)=g(t)$ for a real function $g$ smooth across zero. Consider the following property
+of $\ph$:
+\begin{equation}\label{witness}
+\begin{gathered}
+\text{For some }\sigma,q,g,\quad \ord_t(g(t)-\psi(\sigma t^q))>qm,\\
+\ph(\sigma t^q,g(t))\quad\text{and}\quad \partial_y\ph(\sigma t^q,g(t))
+\quad\text{are both flat at zero.}
+\end{gathered}
+\end{equation}
+We count a flat difference as having infinite order. Property \eqref{witness} requires a formal multiple root
+on just one side. It allows exact multiple roots as well.
+
+\begin{lemma}\label{lift}
+If \eqref{witness} fails, the phase satisfies Condition~(R) of \cite[p.~10]{IM1}.
+\end{lemma}
+\begin{proof}
+In (R) one considers each fractionally smooth $f$ agreeing with the principal jet to higher order. For a
+polynomial jet the first differing exponent must exceed its degree, and for a nonpolynomial jet the difference
+must be flat. In either case $\ord_t(g-\psi(\sigma t^q))>qm$.
+
+Fix such $f$ and set $G(t,w)=\ph(\sigma t^q,g(t)+w)$. The substitution $u=\sigma t^q$ is injective on formal
+series, and translation by $g(t)$ is invertible since $g(0)=0$. Hence $\T(G)\ne\varnothing$. The exponent
+required by (R) is
+$$
+M=\min_{(i,j)\in\T(G)}j
+=\min\{k\ge0:\partial_w^kG(\cdot,0)\ \text{is not flat}\},
+$$
+since replacing $(i,j)$ by $(i/q,j)$, adding quadrants and taking convex hulls preserve the minimum. If $M=0$
+keep $f$ unchanged. If $M\ge2$, then \eqref{witness} holds. For $M=1$, write $G_w(t,0)=t^L b(t)$ with $L\ge0$
+and $b(0)\ne0$. Taylor expansion in $w$ yields
+$$
+\begin{aligned}
+t^{-2L-1}G(t,t^{L+1}W)&=r(t)+b(t)W+tW^2 C(t,W),\\
+r(t)&=t^{-2L-1}G(t,0),\\
+C(t,W)&=\int_0^1(1-s)G_{ww}(t,st^{L+1}W)\,ds .
+\end{aligned}
+$$
+For $j\ge0$, division of the flat $G(t,0)$ by $t^{2L+1}$ gives
+$$
+r^{(j)}(t)=\frac1{(2L)!}\int_0^1(1-s)^{2L}s^j
+\partial_t^{2L+1+j}G(st,0)\dd s,\quad r^{(j)}(0)=0 .
+$$
+The implicit function theorem at $(0,0)$ gives a real zero $W(t)$, since the $W$ derivative there is $b(0)$.
+Thus $W(t)=-r(t)/(b(t)+tW(t)C(t,W(t)))$. The denominator stays away from zero, so $W$ is flat. Set $\widetilde
+f(\sigma t^q)=g(t)+t^{L+1}W(t)$. Then $\ph(u,\widetilde f(u))=0$, and $\widetilde f-f=O(t^{qA})=O(|u|^A)$ for
+every positive integer $A$. Finally,
+$$
+\ph(u,y)=(y-\widetilde f(u))
+\int_0^1\partial_y\ph(u,\widetilde f(u)+s(y-\widetilde f(u)))\,ds .
+$$
+The integral is smooth in $(t,y)$ by differentiation under the integral. This proves (R) on either half-axis
+for every branch in its definition.
+\end{proof}
+
+By \cite[Theorem 1.7]{IM1}, completed in \cite{IM2}, Lemma~\ref{lift} settles sufficiency when \eqref{witness}
+fails. In the sequel we assume \eqref{witness}. We use no further factorization of $\ph$.
+
+\subsection{The two half-axes}
+For $\sigma=\pm1$ set
+$$
+P_b^\sigma(w)=\sum_{i+bj=n_b} F_{ij}\sigma^i w^j,\quad
+N=\ord_0 P_m^+ .
+$$
+The relation
+\begin{equation}\label{rotation}
+P_b^-(w)=e^{i\pi n_b}P_b^+(e^{-i\pi b}w)
+\end{equation}
+follows term by term. In particular degrees, orders at zero and multiplicities of complex roots agree. Real
+roots need not correspond to real roots.
+
+Let $L(u,y)$ be the initial $(1,m)$-homogeneous part of $\ph$, of weight $n_m$. The polynomial $P_m^+$ is
+$L(1,c_*+w)$. Its degree is the largest vertical coordinate on the initial edge, strictly greater than $d$.
+Since the shear increases the distance to $H>d$, no point of the sheared face on $i+mj=n_m$ can have $j\le d$.
+Otherwise the segment joining it to the upper endpoint would contain $(d,d)$. Thus
+\begin{equation}\label{N}
+d<N,\quad mN\le n_m=(1+m)d,\quad \deg P_b^\sigma\le N\quad (b>m).
+\end{equation}
+For minimizing pairs $(i_\nu,j_\nu)$ at $b_1<b_2$, we have
+$$
+b_2(j_2-j_1)\le i_1-i_2\le b_1(j_2-j_1),
+\quad j_2\le j_1.
+$$
+At $b_1=m$ choose the endpoint $(n_m-mN,N)$, with $n_m-mN<d<N$. Every successive compact edge decreases the
+nonnegative integral vertical coordinate. Thus the boundary reaches a principal edge, a diagonal vertex or a
+horizontal ray after finitely many steps. A supporting line through $(H,H)$ now gives
+$$
+H=\sup_{b\ge m}\frac{n_b}{1+b}\le\frac Q2 ,
+$$
+with the limit $b\to\infty$ for a horizontal ray. This proves \eqref{scale}.
+
+\subsection{Stationary points with nonzero value}
+Suppose the adapted principal face is a compact edge of parameter $a>m$. For either sign let $P=P_a^\sigma$,
+$D=\deg P$, and let $c$ be a real stationary point with $P(c)\ne0$. Write $B=\ord_c(P-P(c))\ge2$.
+\begin{lemma}\label{count}
+Under \eqref{witness} one has $N\ge B+1$. Moreover, if $Q<12$, then $2B\le Q$.
+\end{lemma}
+\begin{proof}
+Use the side $\sigma_0$ in \eqref{witness}. Write $\beta=q^{-1}\ord_t(g-\psi(\sigma_0 t^q))>m$. Set
+$b=\min(\beta,a)$, $s=t^q$ and $\gamma=\lim_{t\downarrow0}s^{-b}(g(t)-\psi(\sigma_0s))$. Taylor expansion
+gives, uniformly on compact $w$-intervals,
+$$
+s^{-n_b} F(\sigma_0 s,s^b w)\to P_b^{\sigma_0}(w),\quad
+s^{b-n_b}\partial_v F(\sigma_0s,s^b w)\to(P_b^{\sigma_0})'(w).
+$$
+To verify both limits, write $F=T_L+R_L$, where $T_L$ is its ordinary Taylor polynomial of degree $L>n_b+1$.
+Since $b>1$, on compact $w$-intervals
+$$
+\begin{aligned}
+s^{-n_b}|R_L(\sigma_0s,s^b w)|&\la s^{L+1-n_b},\\
+s^{-n_b}|\partial_w[R_L(\sigma_0s,s^b w)]|&\la s^{L+b-n_b}.
+\end{aligned}
+$$
+In $s^{-n_b}T_L$ every term off the supporting face contains a positive power of $s$. We may therefore
+evaluate the limits at $w_s=s^{-b}(g(t)-\psi(\sigma_0s))\to\gamma$, including $\beta=\infty$. For any $A>0$,
+the two flat functions in \eqref{witness} are $O(t^{qA})$. Choosing $A>n_b$ gives
+$$
+\begin{aligned}
+P_b^{\sigma_0}(\gamma)&=\lim_{s\downarrow0}s^{-n_b}\ph(\sigma_0s,g(t))=0,\\
+(P_b^{\sigma_0})'(\gamma)&=\lim_{s\downarrow0}s^{b-n_b}
+\partial_y\ph(\sigma_0s,g(t))=0.
+\end{aligned}
+$$
+If $\beta<a$, then $\gamma\ne0$. Set $r=\ord_0 P_b^{\sigma_0}$. The quotient $w^{-r}P_b^{\sigma_0}$ has a
+double or higher root at $\gamma$. By monotonicity of the supporting heights and \eqref{rotation}, $B\le D\le
+r\le\deg P_b^{\sigma_0}-2\le N-2$. If $\beta\ge a$, then $b=a$. By \eqref{rotation}, $P$ has a multiple root
+$\zeta\in\mathbb C$. Since $P(c)\ne0$, the two zeros $\zeta,c$ of $P'$ are distinct. Hence
+$$
+N-1\ge D-1=\deg P'\ge\ord_cP'+\ord_\zeta P'\ge (B-1)+1=B.
+$$
+This proves the first assertion without requiring two real roots.
+
+Suppose now that $Q<12$ but $B>Q/2$. Then $d<5$, and
+$$
+\frac{m(B+1)}{m+1}\le d<B-1,\quad B+1\le N<5(1+1/m).
+$$
+The first inequality implies $m(B+1)<(m+1)(B-1)$, or $B>2m+1$. In particular $2m+3\le B+1\le N<5+5/m$. For
+$m\ge3$ this is impossible. For $m=2$ it gives $7\le B+1\le N<15/2$, hence $(m,B,N)=(2,6,7)$. This excludes
+$\beta<a$, and $D=7$.
+
+Write $a$ in lowest terms with denominator $s$. The powers of $P$ agree modulo $s$. If $c=0$, both $6$ and $7$
+occur, so $s=1$. If $c\ne0$, for $\omega=e^{2\pi i/s}$,
+$$
+P'(\omega w)=\omega^{D-1}P'(w),\quad
+6=\deg P'\ge\sum_{j=0}^{s-1}\ord_{\omega^jc} P'=5s .
+$$
+Again $s=1$. Thus $a\ge3$, $n_a\ge7a$, and \eqref{scale} gives $Q/2\ge(3+n_a)/(1+a)\ge(3+7a)/(1+a)\ge6$, a
+contradiction.
+\end{proof}
+
+For completeness, consider a real zero $c$ of $P_a^\sigma$ of multiplicity $B$ on a compact principal edge. We
+give the bound $B\le H$ of the adapted-coordinate criterion \cite[Corollaries 4.3 and 5.2]{adapt} directly.
+For $c=0$, $B$ is the lower vertical coordinate of the edge. For $c\ne0$ and $a$ of reduced denominator
+$s\ge2$, any two powers $j,j'$ in the polynomial satisfy $a(j-j')\in\Z$. All $s$ rotations of $c$ by $s$th
+roots of unity therefore have multiplicity $B$, and $sB\le D\le n_a/a=(1+1/a)H<2H$. For integral $a$ we can
+make the smooth shear $v=v'+c(\sigma u)^a$. On $u=\sigma$ the face polynomial becomes $P_a^\sigma(w+c)$. No
+term of higher weight can enter this face. If $B>H$, every point on the transformed supporting face would have
+second coordinate greater than $H$. Thus $(H,H)$ would leave the polyhedron, and the unchanged supporting line
+would force a strictly larger Newton distance, contrary to adaptedness.
+\section{Uniform estimates at the two endpoints}\label{sec:endpoints}
+We first treat multiplicity $n\ge3$ by combining transverse oscillation and planar curvature. The case $n=2$
+requires control of pairs of points on the graph.
+
+\subsection{Curved strips of multiplicity at least three}\label{strips}
+\begin{proposition}\label{strip}
+Let $I$ be a compact interval, $b>0$ and $A$ smooth with $|A''|\ge c_0>0$ on $I$. On $D=\{u\in I,\ |y-A(u)|\le
+b\}$ suppose that a real smooth $P$ satisfies
+$$
+\partial_y^{n-1}P(u,A(u))=0,\quad 0<c_1\le|\partial_y^nP(u,y)|,\quad n\ge3 .
+$$
+Then $\norm{E_{P,D}f}_{2n}\la\norm f_2$, uniformly for fixed $n,c_0,c_1$ and bounded $|I|$.
+\end{proposition}
+
+\begin{proof}
+Write $v=y-A(u)$, $\Phi(u,v)=P(u,A(u)+v)$ and $g(u,v)=f(u,A(u)+v)$. For $\delta=b2^{-j}$, $j\ge0$, set
+$J_\delta=\{\delta/2<|v|\le\delta\}$ and $g_\delta=g\ind_{J_\delta}(v)$. Define
+$$
+\begin{aligned}
+V_\delta(u,z,t)&=\int_{J_\delta} e^{i(zv+t\Phi(u,v))}g(u,v)\dd v,\\
+F_\delta(x,z,t)&=\int_I e^{i(xu+zA(u))}V_\delta(u,z,t)\dd u.
+\end{aligned}
+$$
+We will show that for finite $q,r,s>2$ with
+\begin{equation}\label{admissible}
+\frac2q=\frac{1-2/r}{n-1},\quad \frac2r+\frac1s\le\frac12,
+\end{equation}
+one has
+\begin{equation}\label{mixed}
+\norm{F_\delta}_{L^q_t L^r_z L^s_x}\la
+\delta^{1/r-1/q}\norm{g_\delta}_2 .
+\end{equation}
+The innermost norm is taken first. Constants here may depend on the exponents.
+
+\smallskip\noindent\emph{Transverse oscillation.}
+For fixed $u$ the kernel of the transverse extension operator composed with its adjoint at time difference
+$\tau$ is $K_\tau(z)=\int_{J_\delta} e^{i(zv+\tau\Phi(u,v))}\dd v$. For fixed $u$, $\partial_v^n\Phi$ has
+constant sign on the whole fiber. Using the vanishing at the center as in \cite[Section 2]{LWW}, we have for
+$v\in J_\delta$
+$$
+\begin{aligned}
+|\partial_v^{n-1}\Phi(u,v)|
+&=|v|\left|\int_0^1\partial_v^n\Phi(u,\theta v)\,d\theta\right|\\
+&\ge c_1|v|\ge c_1\delta/2 .
+\end{aligned}
+$$
+Van der Corput of order $n-1\ge2$ on each half and Plancherel give
+$$
+\norm{K_\tau}_\infty\la(\delta|\tau|)^{-1/(n-1)},\quad
+\widehat K_\tau(v)=2\pi\ind_{J_\delta}(v)e^{i\tau\Phi(u,v)},\quad
+\norm{K_\tau*h}_2\le2\pi\norm h_2.
+$$
+Interpolation with weight $2/r$ gives
+$$
+\norm{K_\tau*h}_{L^r_z}
+\la (\delta|\tau|)^{-(1-2/r)/(n-1)}\norm h_{L^{r'}_z}
+=(\delta|\tau|)^{-2/q}\norm h_{L^{r'}_z}.
+$$
+For the transverse operator $T$ at this $u$, apply Minkowski in $z$ and then one-dimensional fractional
+integration of order $1-2/q$ in time. Since $1/q=1/q'-(1-2/q)$ and $q>2$, we find
+$$
+\begin{aligned}
+\norm{TT^*h}_{L^q_tL^r_z}
+&\la\delta^{-2/q}\left\|\int |t-t'|^{-2/q}\norm{h(\cdot,t')}_{r'}\,dt'
+\right\|_{L^q_t}\\
+&\la\delta^{-2/q}\norm h_{L^{q'}_tL^{r'}_z}.
+\end{aligned}
+$$
+Since $\norm{T^*h}_2^2=\langle TT^*h,h\rangle$, duality at fixed $u$ and Minkowski for $q,r\ge2$ yield
+\begin{equation}\label{trans}
+\norm{V_\delta}_{L^q_tL^r_zL^2_u}
+\le \norm{V_\delta}_{L^2_uL^q_tL^r_z}
+\la\delta^{-1/q}\norm{g_\delta}_2.
+\end{equation}
+
+\smallskip\noindent\emph{Planar curvature.}
+The planar extension $Sh(x,z)=\int_I e^{i(xu+zA(u))}h(u)\dd u$ obeys
+\begin{equation}\label{planar}
+\norm{Sh}_{L^r_zL^s_x}\la\norm h_2.
+\end{equation}
+Indeed $r>4$ by \eqref{admissible}. Set $1/s_0=1/2-2/r$. The $SS^*$ kernel at separation $z-z'$ has
+$L^\infty_x$ bound $C|z-z'|^{-1/2}$ by van der Corput. Its convolution norm on $L^2_x$ is bounded by
+Plancherel. Interpolating with weight $2/s_0$ on the latter estimate and using fractional integration gives
+$$
+\begin{aligned}
+\norm{SS^*h(\cdot,z)}_{s_0}
+&\la\int |z-z'|^{-(1-2/s_0)/2}\norm{h(\cdot,z')}_{s_0'}\,dz',\\
+\norm{SS^*h}_{L^r_zL^{s_0}_x}
+&\la\norm h_{L^{r'}_z L^{s_0'}_x},
+\quad \frac{1-2/s_0}{2}=\frac2r.
+\end{aligned}
+$$
+Duality now gives \eqref{planar} at $s_0$. Bernstein's inequality on the fixed $x$-frequency interval gives it
+for $s\ge s_0$. Both $TT^*$ arguments apply first to smooth compactly supported output tests.
+
+\smallskip\noindent\emph{Reproduction in the transverse frequency.}
+Choose $\eta\in\mathcal S(\R)$ with $\widehat\eta=1$ on $[-1,1]$. Then
+$$
+\eta_\delta(z)=\delta\eta(\delta z),\quad
+\operatorname{supp}\mathcal F_z V_\delta\subset[-\delta,\delta],\quad
+V_\delta=\eta_\delta*_z V_\delta .
+$$
+Keeping $e^{izA(u)}$ inside $S$, we obtain by Fubini
+$$
+F_\delta(x,z,t)=\int_\R \eta_\delta(z-w)S[V_\delta(\cdot,w,t)](x,z)\dd w .
+$$
+Absolute integrability follows from $\norm g_1\norm\eta_1<\infty$. By H\"older with measure
+$|\eta_\delta(z-w)|\dd w$ and \eqref{planar},
+$$
+\begin{aligned}
+\norm{F_\delta(\cdot,\cdot,t)}_{L^r_zL^s_x}^r
+&\la\iint |\eta_\delta(z-w)|\,
+\norm{S[V_\delta(\cdot,w,t)](\cdot,z)}_{L^s_x}^r\dd z\dd w\\
+&\la\delta\int \norm{V_\delta(\cdot,w,t)}_{L^2_u}^r\dd w .
+\end{aligned}
+$$
+Here we used $\norm{\eta_\delta}_\infty\la\delta$ before integrating in $z$. Taking the $r$th root and then
+the time norm proves \eqref{mixed} by \eqref{trans}.
+
+\smallskip\noindent\emph{Summation of the shells.}
+Set $\alpha=1/(2n)$ and choose $0<\epsilon<\min\{\alpha/2,1/4-\alpha\}$. Use the two triples given by
+$$
+\frac1{r_\pm}=\alpha\pm\epsilon,\quad
+\frac1{s_\pm}=\alpha\mp2\epsilon,\quad
+\frac1{q_\pm}=\alpha\mp\frac{\epsilon}{n-1}.
+$$
+For either choice of signs,
+$$
+\begin{aligned}
+2/r_\pm+1/s_\pm&=3/(2n)\le1/2,\\
+(1-2/r_\pm)/(n-1)&=2\alpha\mp2\epsilon/(n-1)=2/q_\pm,\\
+1/r_\pm-1/q_\pm&=\pm n\epsilon/(n-1).
+\end{aligned}
+$$
+For $n=3$ the first inequality is an equality, but $r_\pm>4$ and $q_\pm>2$ still hold. In each variable the
+two reciprocal exponents sum to $1/n$. For $\delta\le\Delta$ use the plus triple on the smaller shell and the
+minus triple on the larger one. H\"older in $x,z,t$ gives $\norm{F_\delta F_\Delta}_{n} \la
+(\delta/\Delta)^{n\epsilon/(n-1)}\norm{g_\delta}_2\norm{g_\Delta}_2$. For a finite index set $J$ extend
+$a_j=\norm{g_{b2^{-j}}}_2$ by zero outside $J$. Set $K_l=2^{-|l|n\epsilon/(n-1)}$. Discrete Young gives
+$$
+\left\|\sum_j F_{b2^{-j}}\right\|_{2n}^2
+\la \sum_{j,k} K_{j-k}a_ja_k
+\le \norm K_{\ell^1}\norm a_{\ell^2}^2
+\le \norm K_{\ell^1}\norm g_2^2 .
+$$
+For finite $b$, $g\in L^1$. Exhausting the shells gives
+$$
+\left|E_{P,D}f-\sum_{j=0}^kF_{b2^{-j}}\right|
+\le\iint_{|v|\le b2^{-k-1}} |g(u,v)|\dd u\dd v\longrightarrow0 .
+$$
+Fatou proves the bound uniformly in $b$.
+\end{proof}
+
+\subsection{The squared parabolic root}\label{parabolic}
+
+\begin{proposition}\label{square}
+On $\Omega=(-3,3)\times(-10,10)$ let $P(u,y)=(y-u^2)^2+H(u,y)$ with $\norm H_{C^4(\Omega)}\le\eta_0$ for a
+sufficiently small absolute constant $\eta_0$. On $D=\{|u|\le1,\ |y-u^2|\le1/2\}$ one has
+$$
+\norm{E_{P,D}f}_{14/3}\la\norm f_2
+$$
+with an absolute constant.
+\end{proposition}
+
+Write $p=(u,y)$, $\Gamma(p)=(u,y,P(p))$, $\Sigma(p,p')=\Gamma(p)+\Gamma(p')$ and $v(p)=P_y(p)/2$. The slope
+map $(u,y)\mapsto(u,v)$ has Jacobian between $3/4$ and $5/4$. We recall the geometric input of \cite[Lemma
+3.2]{LWW} in graph coordinates.
+
+\begin{lemma}\label{weight}
+The pushforward by $\Sigma$ of $|u-u'|\dd p\dd p'$ on $D^2$ has a uniformly bounded density on $\R^3$.
+\end{lemma}
+\begin{proof}
+At fixed $u+u'=2a$, $y+y'=2c$ the change of variables
+$$
+p=(a+h,c+l),\quad p'=(a-h,c-l),\quad
+|u-u'|\dd p\dd p'=2|h|\dd(2a)\dd(2c)\dd h\dd l
+$$
+gives $|a|,|h|\le1$, $|c|,|l|\le3/2$. Enlarge to $|l|\le4$ since $|a\pm h|\le2$, $|c\pm l|\le11/2$. The last
+coordinate $G(h,l)=P(a+h,c+l)+P(a-h,c-l)$ is within $O(\eta_0)$ in $C^4$ of $2(c-a^2-h^2)^2+2(l-2ah)^2$. In
+particular $G_{ll}\ge3$ and $G_l(h,\cdot)$ has a unique zero $\tau(h)$ between $2ah-1$ and $2ah+1$. Symmetry
+makes $\tau$ odd. For $G$ without the perturbation the minimizer is $\tau_0=2ah$. The mean value theorem gives
+$|\tau-\tau_0|\la\eta_0$. On the graph $l=\tau(h)$ successive implicit derivatives satisfy
+$$
+\begin{aligned}
+G_{ll}\tau'&=-G_{hl},\\
+G_{ll}\tau''&=-G_{hhl}-2G_{hll}\tau'-G_{lll}(\tau')^2 .
+\end{aligned}
+$$
+One more differentiation gives
+$$
+\begin{aligned}
+-G_{ll}\tau'''={}&G_{hhhl}+3G_{hhll}\tau'+3G_{hlll}(\tau')^2+
+G_{llll}(\tau')^3\\
+&+3(G_{hll}+G_{lll}\tau')\tau''.
+\end{aligned}
+$$
+Comparison with the unperturbed identities gives $\norm{\tau-2ah}_{C^3}\la\eta_0$. The function
+$F(h)=G(h,\tau(h))$ is even, and $F'=G_h(h,\tau(h))$ gives
+$$
+F^{(4)}(h)=\frac{d^4}{dh^4}\left[2(c-a^2-h^2)^2\right]+O(\eta_0)
+=48+O(\eta_0)\ge24.
+$$
+
+For $0\le w\le1$ set $K(w)=F(\sqrt w)$. Evenness and Taylor's formula give $K\in C^2$. For $h=\sqrt w>0$ we
+have
+$$
+K''(w)=\frac{hF''(h)-F'(h)}{4h^3}
+=\frac{1}{4h^3}\int_0^h sF'''(s)\dd s\ge2 ,
+$$
+since $F'''(s)\ge24s$ for $s\ge0$ by $F'''(0)=0$ and the fourth derivative bound. The right hand limit at zero
+equals $F^{(4)}(0)/12$. On either branch through a regular point $G(h,l)=b>F(h)$ we have
+$$
+|G_l(h,l)|^2
+=\int_{\tau(h)}^l 2G_l(h,r)G_{ll}(h,r)\,dr
+\ge6\int_{\tau(h)}^l G_l(h,r)\,dr=6(b-F(h)).
+$$
+The left branch reverses both signs. Omitting the null critical graph, change $l$ to $b$ on each branch and
+$h$ to $w=h^2$ on each half-axis. Since $|dw|=2|h|\,|dh|$, the density is bounded by a constant times
+$$
+\int_{\{0\le w\le1:K(w)<b\}} \frac{dw}{\sqrt{b-K(w)}} \le \pi .
+$$
+Indeed, if the closure of the sublevel interval is $[\alpha,\beta]$, set $L(w)=b-K(w)-(w-\alpha)(\beta-w)$.
+Then $L''=2-K''\le0$ and $L(\alpha),L(\beta)\ge0$, even when the interval is cut off by $[0,1]$. Thus $L\ge0$.
+For $\alpha<\beta$,
+$$
+\begin{aligned}
+\int_\alpha^\beta\frac{dw}{\sqrt{b-K(w)}}
+&\le\int_\alpha^\beta\frac{dw}{\sqrt{(w-\alpha)(\beta-w)}}\\
+&=2\int_0^{\pi/2}d\theta=\pi,
+\quad w=\alpha+(\beta-\alpha)\sin^2\theta .
+\end{aligned}
+$$
+Empty or singleton intervals contribute zero. Testing against nonnegative functions justifies the enlargements
+and the density bound.
+\end{proof}
+
+\subsection{Pair decomposition and the strong endpoint}
+\begin{proof}[Proof of Proposition~\ref{square}]
+For $j\in\Z$ set $\delta_j=2^{-j}$ and
+$$
+B_j=\left\{(p,p')\in D^2:
+\delta_j/2<\max\left\{|u-u'|,\,|v(p)-v(p')|^{1/2}\right\}\le\delta_j\right\}.
+$$
+The $B_j$ partition $D^2$ off the diagonal. Let $\mu_j$ be the pushforward of $\ind_{B_j}\dd p\dd p'$ by
+$\Sigma$. We first claim
+\begin{equation}\label{density}
+\norm{d\mu_j/d\zeta}_\infty\la\delta_j^{-1}.
+\end{equation}
+On $|u-u'|>\delta_j/2$ the measure is bounded by $2/\delta_j$ times the weighted measure of
+Lemma~\ref{weight}. On the remainder of $B_j$, $|v(p)-v(p')|>\delta_j^2/4$. Fix $\zeta_1,\zeta_2$ and set
+$p'=(\zeta_1-u,\zeta_2-y)$ and $H_u(y)=P(p)+P(p')$. Then
+$$
+\begin{aligned}
+|H_u'(y)|&=2|v(p)-v(p')|>\delta_j^2/2,\\
+H_u''(y)&=P_{yy}(p)+P_{yy}(p')\ge3 .
+\end{aligned}
+$$
+Convexity gives at most two inverse branches. Since $|2u-\zeta_1|\le\delta_j/2$,
+$$
+u\in I_j(\zeta_1)=
+\left[\frac{\zeta_1}2-\frac{\delta_j}4,\frac{\zeta_1}2+\frac{\delta_j}4\right].
+$$
+Changing $y$ to $H_u(y)$ bounds this part of the density by
+$$
+\int_{I_j(\zeta_1)}
+\sum_{\substack{H_u(y)=\zeta_3\\(p,p')\in B_j}}
+\frac{1}{|H_u'(y)|}\,du
+\le |I_j(\zeta_1)|\cdot 2\cdot\frac{2}{\delta_j^2}
+=\frac{2}{\delta_j}.
+$$
+Adding the weighted estimate for $|u-u'|>\delta_j/2$ gives \eqref{density}.
+
+We keep the whole set $B_j$ in one integral. Normalize $\norm f_2=1$ and set
+$$
+T_j(X)=\iint_{B_j}e^{iX\cdot\Sigma(p,p')}f(p)f(p')\dd p\dd p',
+\quad a_j=\iint_{B_j}|f(p)f(p')|^2\dd p\dd p' .
+$$
+Then $\sum_j a_j=1$ and $(E_{P,D}f)^2=\sum_jT_j$ with uniform absolute convergence by integrability. We have
+\begin{equation}\label{pair}
+\norm{T_j}_2\la 2^{j/2}\sqrt{a_j},\quad
+\norm{T_j}_\infty\la 2^{-3j}.
+\end{equation}
+For the first inequality, take a smooth test function $h$. The pairing with the pushforward is bounded by
+$$
+\begin{aligned}
+\left|\iint_{B_j} h(\Sigma(p,p'))f(p)f(p')\dd p\dd p'\right|
+&\le\sqrt{a_j}\norm h_{L^2(\mu_j)}\\
+&\la\sqrt{a_j}\,\delta_j^{-1/2}\norm h_2 .
+\end{aligned}
+$$
+Apply Plancherel. For the second inequality, at fixed $p$ the section in $(u',v(p'))$ lies in a rectangle with
+side lengths $2\delta_j,2\delta_j^2$. Since the slope Jacobian is bounded below, symmetry gives
+$$
+\begin{aligned}
+|T_j(X)|&\le\frac12\iint_{B_j}(|f(p)|^2+|f(p')|^2)\dd p\dd p'\\
+&\la\delta_j^3\norm f_2^2 .
+\end{aligned}
+$$
+
+Set $T=\sum_jT_j$, $\lambda_l=2^{-3l}$. Choose $C$ large and fixed so that
+$$
+\sum_{j>l+C}\norm{T_j}_\infty\la
+\frac{2^{-3(l+C+1)}}{1-2^{-3}}\le c_0\lambda_l
+$$
+with $c_0$ small enough to make the left side at most $\lambda_l/2$. Chebyshev and \eqref{pair} give
+$$
+|\{|T|>\lambda_l\}|\la\lambda_l^{-2}
+\left(\sum_{j\le l+C} 2^{j/2}\sqrt{a_j}\right)^2 .
+$$
+Only finitely many negative indices contribute. Since $\lambda_{l-1}=8\lambda_l$ and
+$\lambda_l^{7/3-2}=2^{-l}$, the layer cake formula gives
+$$
+\begin{aligned}
+\norm T_{7/3}^{7/3}&=\frac73\sum_l\int_{\lambda_l}^{\lambda_{l-1}}
+s^{4/3}|\{|T|>s\}|\dd s\\
+&\la\sum_{l\in\Z}\lambda_l^{7/3}|\{|T|>\lambda_l\}|\\
+&\la\sum_{l\in\Z}\left(\sum_{j\le l+C}2^{(j-l)/2}\sqrt{a_j}\right)^2
+\la\sum_j a_j=1.
+\end{aligned}
+$$
+The last step uses Young with kernel $2^{-h/2}\ind_{\{h\ge-C\}}\in\ell^1(\Z)$. Thus
+$\norm{E_{P,D}f}_{14/3}^2=\norm T_{7/3}\la1$.
+\end{proof}
+\section{The initial annulus}\label{outer}
+We record the outer estimate to make explicit that it uses only the initial polynomial and smooth convergence.
+It corresponds to the reduction in \cite[Section 4]{IM1} and \cite[Proposition 4.3]{Palle}.
+
+\subsection{Scaling and summation}
+Set $\lambda=2^{-j}$, $j$ a large positive integer. Under $u=\lambda U$, $y=\lambda^mY$, the normalized phase
+$L_\lambda(U,Y)=\lambda^{-n_m}\ph(\lambda U,\lambda^m Y)$ converges to $L$ in every fixed $C^r$ norm on
+compact sets. Indeed, expand to ordinary order $L_0>n_m+r$. For $a+b\le r$, the chain rule bounds the
+normalized differentiated remainder by $C\lambda^{a+mb-n_m}\lambda^{L_0+1-a-b} \le C\lambda^{L_0+1-n_m}$. All
+terms above the initial face in the finite Taylor polynomial carry a positive power of $\lambda$. On the
+compact annulus $1\le\max(|U|,|Y|^{1/m})\le2$ we prove a uniform $L^2\to L^{2+2d}$ bound off any fixed
+neighborhood $|Y-c_*U^m|<\eta |U|^m$ of the principal root. For $d<2$ we prove this bound on the whole
+annulus. We always allow a patch to be replaced by a measurable subset by extending the data by zero. A finite
+cover can thus be used without differentiating the data.
+
+For $Q\ge2+2d$, interpolate with $L^\infty$. With $D_\lambda$ now denoting the dilate of a normalized patch
+$D$ and $g=\lambda^{(1+m)/2}f(\lambda U,\lambda^mY)$,
+$$
+\begin{aligned}
+\norm g_2&=\norm f_2,\\
+E_{\ph,D_\lambda}f(x,z,t)&=
+\lambda^{(1+m)/2} E_{L_\lambda,D}g(\lambda x,\lambda^m z,\lambda^{n_m}t),\\
+\norm{E_{\ph,D_\lambda}f}_Q&\la
+\lambda^{(1+m)/2-(1+m+n_m)/Q}\norm f_2\le\norm f_2 .
+\end{aligned}
+$$
+For finite sums with partial Fourier supports $|\xi|\sim2^{-j}$ in one variable and $2\le Q<\infty$ we use
+\begin{equation}\label{LP}
+\left\|\sum_j G_j\right\|_Q^2
+\la\left\|\left(\sum_j|G_j|^2\right)^{1/2}\right\|_Q^2
+\le\sum_j\norm{G_j}_Q^2.
+\end{equation}
+To see the first inequality, choose a real smooth cutoff $\chi$ supported away from zero on a compact set,
+equal to one on a neighborhood of all rescaled bands. Write $P_j$ for the partial multiplier $\chi(2^j\xi)$.
+For a Schwartz test function $h$, the support condition gives
+$$
+\begin{aligned}
+\left|\left\langle\sum_jG_j,h\right\rangle\right|
+&=\left|\sum_j\langle G_j,P_jh\rangle\right|\\
+&\le\left\|\left(\sum_j|G_j|^2\right)^{1/2}\right\|_Q
+\left\|\left(\sum_j|P_jh|^2\right)^{1/2}\right\|_{Q'} .
+\end{aligned}
+$$
+The last factor is bounded by $C\norm h_{Q'}$ by the one-dimensional Littlewood--Paley inequality on slices
+and Fubini, since $1<Q'\le2$. The second inequality of \eqref{LP} is the triangle inequality in $L^{Q/2}$. The
+constants are unchanged for subsequences or a common dilation of all bands, by inserting zeros or rescaling
+the distinguished variable.
+
+Use disjoint half-open annuli. For their two pieces, testing against Schwartz functions gives
+$$
+\begin{aligned}
+|u|\ge\lambda&\ \Longrightarrow\
+\operatorname{supp}\mathcal F_x(E_{\ph,D_\lambda}f)\subset\{|\xi_x|\sim\lambda\},\\
+|u|<\lambda&\ \Longrightarrow\
+\operatorname{supp}\mathcal F_z(E_{\ph,D_\lambda}f)\subset\{|\xi_z|\sim\lambda^m\},
+\end{aligned}
+$$
+where the data are restricted to the indicated piece. Apply \eqref{LP} in $x$ and $z$, respectively.
+
+\subsection{Oscillatory criterion}
+For a fixed smooth cutoff $\chi$ equal to one on a smaller patch, it suffices to show that for some
+$\tau\ge1/d$,
+\begin{equation}\label{disp}
+\left|\iint e^{i(xU+zY+tL_\lambda(U,Y))}|\chi(U,Y)|^2\dd U\dd Y\right|
+\la |t|^{-\tau},\quad |t|\ge1 .
+\end{equation}
+The bound extends to $0<|t|<1$. Denote the kernel by $K_t$ and set $q=2+2/\tau$. Plancherel and interpolation
+yield
+$$
+\norm{K_t*h}_2\la\norm h_2,\quad
+\norm{K_t*h}_q\la |t|^{-\tau(1-2/q)}\norm h_{q'}=|t|^{-2/q}\norm h_{q'} .
+$$
+Fractional integration in time as in \eqref{trans} gives $L^2\to L^q$, and $q\le2+2d$. A nonzero directional
+derivative of order $2\le r\le d$ thus suffices by van der Corput on a smaller rectangle \cite[Chapter
+VIII]{Stein}.
+
+\subsection{Linear height at least two}
+Let $d\ge2$, $D_0=\deg L(1,\cdot)$ and $k_0=n_m-mD_0\le n_m-mN<d$. At $U=0$, $Y\ne0$ the leading term
+$CU^{k_0}Y^{D_0}$ gives
+$$
+\begin{cases}
+\partial_U^{k_0} L\ne0,& k_0\ge2,\\
+L_{UY}\ne0,& k_0=1,\\
+L_{YY}\ne0,& k_0=0
+\end{cases}
+\quad(D_0\ge N>d).
+$$
+Any nonzero Hessian gives a second directional derivative. If $U\ne0$ and $D^2L=0$, weighted homogeneity gives
+$$
+\binom{(n_m-1)L_U}{(n_m-m)L_Y}
+=D^2 L\binom U{mY}=0,\quad n_m L=UL_U+mYL_Y=0 ,
+$$
+since $n_m>m$. Away from the principal root, $Y/U^m$ is a distinct zero of $L(1,\cdot)$ of multiplicity $r$
+with $2\le r\le D_0-N\le n_m/m-N<d/m$. The $r$th derivative in $Y$ is therefore nonzero. The lower bounds
+persist on fixed small patches for all small $\lambda$. Compactness proves the assertion away from the root.
+
+\subsection{Linear height below two}
+Suppose $d<2$. The value and gradient vanish at zero, so the support lies in $i+j\ge2$ and $d\ge1$. Hence
+$$
+\begin{aligned}
+2\le N\le D_0&\le(1+1/m)d<3,\\
+0\le J=n_m-2m&=(1+m)d-2m<2.
+\end{aligned}
+$$
+It follows that $N=D_0=2$ and $J\in\{0,1\}$. The root has full vertical multiplicity, giving $L=C
+U^J(Y-c_*U^m)^2$. Fixed linear changes of $Y$ and the vertical coordinate reduce this to $U^J(Y-U^m)^2$ on a
+comparable compact set away from the origin.
+
+Near a point $(a,a^m)$ with $a\ne0$ set $B=m(m-1)a^{m-2}/2$ and use the affine normalization of \cite[Sections
+4--5]{LWW}, $U=a+\ell s,\quad Y=a^m+ma^{m-1}\ell s+B\ell^2w$. For $|s|\le3$ the terms of order at least three
+in $(a+\ell s)^m$ are $O_{C^4}(\ell^3)$, since this is a fixed polynomial. Thus on the enlarged rectangle of
+Proposition~\ref{square},
+$$
+\begin{aligned}
+Y-U^m&=B\ell^2(w-s^2)+O_{C^4}(\ell^3),\\
+\frac{U^J(Y-U^m)^2}{a^JB^2\ell^4}
+&=(1+\ell s/a)^J\left(w-s^2+O_{C^4}(\ell)\right)^2\\
+&=(w-s^2)^2+O_{C^4}(\ell).
+\end{aligned}
+$$
+Take $\ell$ small and fixed, then $\lambda$ small. Proposition~\ref{square} applies to the resulting
+normalized phase on a neighborhood of $(s,w)=(0,0)$. All affine determinants here are fixed and nonzero. We
+have $2+2d\ge 2+4m/(m+1)\ge14/3$.
+
+Off the root, at $J=1,U=0$ the Hessian determinant equals $-4Y^2$. Stationary phase in two variables yields
+\eqref{disp} with $\tau=1$, uniformly in the linear terms. Indeed the gradient map has a uniform local inverse
+on an enlarged patch for nearby critical parameters. Outside that parameter neighborhood the gradient is
+bounded away from zero on a smaller support, so integration by parts applies.
+
+At the remaining points $L_{YY}\ne0$ and $L_Y\ne0$. Set $b=z/t$. Near the critical parameter
+$b_0=-L_Y(U_0,Y_0)$ at the patch center, solve $\partial_Y L_\lambda(U,Y_\lambda)+b=0$ on a slightly enlarged
+patch. Let $F_\lambda(U,b)=(L_\lambda+bY)|_{Y=Y_\lambda}$. Shrink the support so that outside a fixed interval
+about $b_0$ one integration by parts in $Y$ gives $O(|t|^{-1})$. Inside, one-dimensional stationary phase
+gives the $Y$ integral, with $e^{ixU}$ suppressed, as
+$$
+|t|^{-1/2}e^{it F_\lambda(U,b)}A_\lambda(U,b,\operatorname{sgn}t)+O(|t|^{-3/2}) .
+$$
+The leading amplitude is a constant of fixed modulus times $|\chi(U,Y_\lambda)|^2/|\partial_Y^2
+L_\lambda(U,Y_\lambda)|^{1/2}$. It is uniformly $C^1$ in $U$, and the remainder is uniform by smooth
+convergence and nondegeneracy on the larger patch. The critical value converges smoothly to
+$$
+F_0(U,b)=
+\begin{cases}
+bU^m-b^2/4,&J=0,\\
+bU^m-b^2/(4U),&J=1 .
+\end{cases}
+$$
+For $J=0$ we have $F_0^{(m)}=m!b\ne0$. For $J=1$,
+$$
+F_0''=bm(m-1)U^{m-2}-\frac{b^2}{2U^3}=0
+\quad\Longrightarrow\quad F_0'''=bm(m-1)(m+1)U^{m-3}\ne0 .
+$$
+The bounds persist locally for $F_\lambda$. Van der Corput in $U$ yields \eqref{disp} with
+$$
+\tau=\begin{cases}
+1/2+1/m=1/d+1/(2m),& J=0,\\
+1/2+1/3>3/5\ge(m+1)/(2m+1)=1/d,&J=1 .
+\end{cases}
+$$
+Consequently we need only treat $d\ge2$ and
+\begin{equation}\label{inner}
+|v|=|y-\psi(u)|\le\epsilon |u|^m ,
+\end{equation}
+for an arbitrarily small fixed $\epsilon>0$. Indeed $\psi(u)-c_*u^m=O(u^{m+1})$, so a sufficiently narrow
+initial cone lies inside \eqref{inner} on a sufficiently small neighborhood.
+\section{Three estimates on a normalized patch}\label{three}
+
+Now $Q\ge6$. Reflect $u$ as needed, retaining the symbols $\psi,F$ and the appropriate $P_b^\sigma$ from
+Section~\ref{geometry}. On a slight enlargement of $1\le U\le2$ in $(0,\infty)$,
+$$
+A_\lambda(U)=\lambda^{-m}\psi(\lambda U)
+\longrightarrow c_*\sigma^m U^m\quad\text{in }C^\infty,\quad
+\inf|A_\lambda''|\gtrsim1 .
+$$
+
+Consider the extension integral for a parametrization
+\begin{equation}\label{normal}
+(U,\ A_\lambda(U)+\delta W,\ G(U,W)),\quad
+0<\delta\le1 ,
+\end{equation}
+with measure $dU\,dW$ on a bounded domain. We denote the integral by $\mathcal E g$. All assertions are local
+on a fixed compact set in the parameters. In applications the domain is divided into finitely many patches
+independent of the small scales.
+
+\subsection{A transverse derivative bounded away from zero}\label{nonstationary}
+Suppose $G$ is uniformly bounded in $C^2$, $|G_W|\ge c>0$, and $\delta$ is sufficiently small in terms of
+these bounds and the curvature of $A_\lambda$. Then
+\begin{equation}\label{nonstatbound}
+\norm{\mathcal E g}_6\la\norm g_2 .
+\end{equation}
+To see this, replace $W$ by $s=G(U,W)$. At fixed $s$ the inverse satisfies
+$$
+W_U=-G_U/G_W,\quad
+W_{UU}=-(G_{UU}+2G_{UW}W_U+G_{WW}W_U^2)/G_W .
+$$
+In particular $|W_s|=|G_W|^{-1}\sim1$ and $|W_U|+|W_{UU}|\la1$. Monotonicity on an enlarged patch gives a
+bounded cover by uniform $(U,s)$ rectangles, with the data extended by zero. At fixed $s$,
+$$
+|\partial_U^2(A_\lambda+\delta W)|
+\ge \inf|A_\lambda''|-\delta\sup|W_{UU}|
+\ge\tfrac12\inf|A_\lambda''| .
+$$
+Let $S_s$ be extension on this planar curve. With $g_s(U)=g(U,W(U,s))/|G_W(U,W(U,s))|$, we have
+$$
+\int\norm{g_s}_2^2\,ds
+=\iint |g(U,W)|^2|G_W(U,W)|^{-1}\,dU\,dW\le c^{-1}\norm g_2^2.
+$$
+By Bernstein in $t$ on the bounded $s$-interval, Plancherel, Minkowski and the diagonal $L^6$ case of
+\eqref{planar},
+$$
+\norm{\mathcal E g}_6
+\la\norm{\mathcal E g}_{L^6_{x,z}L^2_t}
+\la \left(\int \norm{S_sg_s}_{L^6_{x,z}}^2\dd s\right)^{1/2}
+\la\norm g_2.
+$$
+Here and below the $L^\infty$ estimate on bounded parameter sets also gives the bound for every larger output
+exponent.
+
+\subsection{A stationary point of bounded order}\label{narrow}
+Suppose $B\ge2$ is an integer and $G,W_0$ are smooth with $|\partial_W^B G|\ge c>0$ on a strip $|W-W_0(U)|\le
+C$. For $B\ge3$ suppose also that $\partial_W^{B-1}G(U,W_0(U))=0$. Assume $|\widetilde A''|\ge c_0>0$ for
+$\widetilde A=A_\lambda+\delta W_0$. Then
+\begin{equation}\label{narrowbound}
+\norm{\mathcal E g}_{Q}\la\norm g_2
+\quad (Q\ge\max\{6,2B\}).
+\end{equation}
+The constant is independent of $\delta$. In graph coordinates $Y=A_\lambda(U)+\delta W$ set $\widetilde
+P(U,Y)=\delta^B G\left(U,(Y-A_\lambda(U))/\delta\right)$. Its $B$th derivative in $Y$ is $\partial_W^B G$. On
+$|Y-\widetilde A(U)|\le C\delta$, the graph extension satisfies
+\begin{equation}\label{gain}
+\norm{E_{\widetilde P}f}_{Q}\la\delta^{1/2-B/Q}\norm f_2 .
+\end{equation}
+For $B\ge3$ use Proposition~\ref{strip} at $2B$. Its constant is independent of the width. Interpolating with
+the $L^\infty$ bound gives
+$$
+\norm{E_{\widetilde P}f}_Q
+\la \norm f_2^{2B/Q}(\delta^{1/2}\norm f_2)^{1-2B/Q}
+=\delta^{1/2-B/Q}\norm f_2 .
+$$
+For $B=2$ use the entire strip in \eqref{trans}. Van der Corput and interpolation give, for the transverse
+kernel,
+$$
+\norm{K_\tau}_\infty\la|\tau|^{-1/2},\quad
+\norm{K_\tau*h}_6\la|\tau|^{-1/3}\norm h_{6/5}.
+$$
+Thus the transverse $L^6_tL^6_zL^2_U$ estimate is uniform. Reproduction on $|Y-\widetilde A(U)|\le C\delta$
+gives a factor $\delta^{1/6}$ by \eqref{mixed} and the planar $L^6$ bound. Interpolation gives
+$$
+\norm{E_{\widetilde P}f}_Q
+\la (\delta^{1/6})^{6/Q}(\delta^{1/2})^{1-6/Q}\norm f_2
+=\delta^{1/2-2/Q}\norm f_2 .
+$$
+This proves \eqref{gain}. Finally
+$$
+\mathcal E g(x,z,t)=\delta^{-1} E_{\widetilde P} f(x,z,t/\delta^B),
+\quad f(U,Y)=g(U,(Y-A_\lambda(U))/\delta),\quad
+\norm f_2=\delta^{1/2}\norm g_2.
+$$
+Combining with \eqref{gain} gives
+$$
+\norm{\mathcal E g}_Q=\delta^{-1+B/Q}\norm{E_{\widetilde P}f}_Q
+\la\delta^{-1+B/Q}\delta^{1/2-B/Q}\delta^{1/2}\norm g_2=\norm g_2 ,
+$$
+independently of the lower tangential derivatives of $\widetilde P$.
+
+\subsection{A curve with nonvanishing torsion}\label{torsion}
+We give the form of the space curve estimate used in \cite[Remark 11.3]{IM1}, following the three-fold
+convolution method for restriction to curves \cite{Drury}. Suppose $\gamma(s)=(s,\alpha(s),\beta(s))$ is
+smooth on a bounded interval and for some $c>0$ satisfies $|\alpha''|\ge c,\quad |(\beta''/\alpha'')'|\ge c$.
+Then
+\begin{equation}\label{curve}
+\left\|\int e^{iX\cdot\gamma(s)}h(s)\dd s\right\|_{12}
+\la_c\norm h_2 .
+\end{equation}
+Write $R=\beta''/\alpha''$. On $s_1<s_2<s_3$, the Jacobian of the three-point sum has absolute value
+$$
+\left|\int_{s_1}^{s_2}\!\int_{s_2}^{s_3}
+\alpha''(v)\alpha''(w)(R(w)-R(v))\dd w\dd v\right|
+\gtrsim_c\prod_{i<j}|s_i-s_j|.
+$$
+Indeed, $\alpha''$ and $R'$ each have constant sign. The integrand has constant sign and modulus at least
+$c^3(w-v)$, whose integral equals $c^3(s_2-s_1)(s_3-s_2)(s_3-s_1)/2$.
+
+To prove injectivity on the ordered region, suppose two ordered triples $\mathbf s,\mathbf t$ give the same
+sum. Set
+$$
+D(v)=\sum_{i=1}^3\operatorname{sgn}(t_i-s_i)
+\ind_{(\min(s_i,t_i),\,\max(s_i,t_i))}(v).
+$$
+By the fundamental theorem of calculus,
+$$
+\int D(v)(1,\alpha'(v),\beta'(v))\,dv
+=\sum_{i=1}^3\left(\gamma(t_i)-\gamma(s_i)\right)=0 .
+$$
+Oppositely oriented intervals are disjoint. Indeed for $i<j$, either $s_i<t_i<t_j<s_j$ or $t_i<s_i<s_j<t_j$ in
+that case. If the triples differ, $D$ is nonzero on a set of positive measure and changes sign at most twice.
+Let $v_1,v_2$ denote dividing points in the gaps where the sign changes, as needed. Write
+$\beta'=H\circ\alpha'$ since $\alpha'$ is strictly monotone. Then
+$$
+H'(\alpha'(v))=R(v),\quad H''(\alpha'(v))=\frac{R'(v)}{\alpha''(v)}\ne0.
+$$
+For two sign changes let $L$ be the secant of $H$ through the abscissae $\alpha'(v_1),\alpha'(v_2)$. According
+to the number of sign changes, choose
+$$
+A(v)=\pm\begin{cases}
+1,&0,\\
+\alpha'(v)-\alpha'(v_1),&1,\\
+\beta'(v)-L(\alpha'(v)),&2 .
+\end{cases}
+$$
+Strict convexity or concavity in the last case allows a sign with $AD>0$ almost everywhere on $\{D\ne0\}$.
+This contradicts $\int AD=0$, proving injectivity.
+
+Set $\nu=\gamma_\#(h\dd s)$ and $G_1=|h|^{4/3}$. Off the null diagonals the change of variables on ordered
+triples with absolute Jacobian $\mathcal J$ gives
+$$
+\frac{d\nu^{*3}}{dX}\left(\sum_i\gamma(s_i)\right)
+=\frac{6\prod_i h(s_i)}{\mathcal J(\mathbf s)},\quad s_1<s_2<s_3.
+$$
+Using absolute values first, the following finite integral justifies Hausdorff--Young,
+$$
+\norm{\widehat\nu}_{12}^{4}
+\la \norm{\nu^{*3}}_{4/3}^{4/3}
+\la_c \iiint \prod_{i=1}^3 G_1(s_i)
+\prod_{i<j}|s_i-s_j|^{-1/3}\dd\mathbf s .
+$$
+The kernel is the geometric mean of the three kernels $|s_i-s_j|^{-1/2}|s_i-s_k|^{-1/2}$ with $i,j,k$
+distinct. Bound it by their arithmetic mean. Each resulting integral is bounded by
+$\norm{G_1}_{3/2}\norm{|\cdot|^{-1/2}*G_1}_6^2 \la \norm{G_1}_{3/2}^3=\norm h_2^4$ by fractional integration.
+This proves \eqref{curve} with uniform constants.
+
+\section{Finite decomposition and endpoint examples}\label{finite}
+We finish Theorem~\ref{main} under \eqref{witness}, $d\ge2$ and \eqref{inner}. Write $P_b$ for the polynomial
+on the chosen side. We follow the edge and transition regions of \cite[Section 9]{IM1}, stopping at the
+adapted principal face.
+
+\subsection{Choice of the regions}
+Start at $b_0=m$ and list the parameters $b_1<\dots<b_s$ of successive compact edges with parameter greater
+than $m$, stopping according to the following rules.
+\begin{itemize}
+\item For a compact principal edge include its parameter $a=b_s$ and stop there.
+\item For a principal vertex include the incoming edge ending at $(H,H)$. For a principal horizontal
+ray include the incoming edge ending at its left endpoint. If the endpoint was already reached at $m$, use
+$s=0$.
+\end{itemize}
+Existence and finiteness follow from the point above the diagonal in \eqref{N}. At a principal vertex or ray
+the last polynomial has order $H$ at zero. An edge before the compact principal edge, or any edge ending at or
+above the diagonal in the second case, has lower vertical coordinate at least $H$.
+
+On $\lambda=2^{-j}\le u<2\lambda$ and $2^{-k}\le |v|<2^{1-k}$ choose $M$ large and $\epsilon\le2^{-M-m}$ in
+\eqref{inner}, so $k\ge mj+M$. Use
+$$
+\begin{aligned}
+\text{transition }(b,b'):\quad&bj+M\le k\le b'j-M
+&&\text{for adjacent parameters},\\
+\text{window at }b>m:\quad&|k-bj|\le M
+&&\Longrightarrow 2^{-M-b}\le |v|/u^b\le2^{M+1},\\
+\text{terminal strip}:\quad&k\ge b_sj+M
+&&\Longrightarrow |v|/u^{b_s}\le2^{1-M}.
+\end{aligned}
+$$
+Assign ties once and ignore null sets. At a compact principal edge merge the last window with the strip, so
+$v/u^a$ ranges in a compact interval containing zero. At a vertex or ray keep the strip separate. If $s=0$
+only the strip remains. Choose $M$ first for the transitions and the strip at zero, then $j$ sufficiently
+large for separated windows and the limits below.
+
+\subsection{Windows and the terminal strip}
+Fix the parameter $b$. In the variables $U=u/\lambda$, $W=v/\lambda^b$ the normalized parametrization is
+\eqref{normal} with
+$$
+\delta=\lambda^{b-m},\quad G_\lambda(U,W)=\lambda^{-n_b}F(\lambda U,\lambda^b W)
+\longrightarrow U^{n_b} P_b(W/U^b).
+$$
+Convergence holds in every fixed $C^r$ norm on compact sets by Taylor's formula. The ambient scaling factors
+are $\lambda,\lambda^m,\lambda^{n_b}$ and the parameter Jacobian is $\lambda^{1+b}$. Thus a uniform $L^2\to
+L^Q$ bound in the normalized variables costs only
+\begin{equation}\label{edgepower}
+\lambda^{(1+b)/2-(1+m+n_b)/Q}\le 1
+\end{equation}
+in the original variables. Consider a direction $W/U^b=c$ in the relevant compact interval.
+
+For a terminal strip at a vertex or ray take only the center $c=0$ and cover the entire strip by its
+neighborhood. In particular this is the only choice used when $b=m$, in which case $\ord_0 P_m=N\ge3$. In the
+windows $b>m$, if $P_b'(c)\ne0$, then $\delta\to0$ and \eqref{nonstatbound} from
+Subsection~\ref{nonstationary} applies.
+
+If $P_b'(c)=0$, set $B=\ord_c(P_b-P_b(c))$. The polynomial is nonconstant since every compact edge has two
+distinct vertical powers and the terminal order at a vertex or ray is positive. Set
+$G_0(U,W)=U^{n_b}P_b(W/U^b)$ and $H_\lambda=\partial_W^{B-1}G_\lambda$. Then
+$$
+\begin{aligned}
+H_0(U,cU^b)&=U^{n_b-b(B-1)}P_b^{(B-1)}(c)=0,\\
+\partial_WH_0(U,cU^b)&=U^{n_b-bB}P_b^{(B)}(c)\ne0.
+\end{aligned}
+$$
+On a fixed narrow strip $\inf|\partial_WH_\lambda|\gtrsim1$ and the fiber endpoints retain opposite signs. The
+unique zero $W_\lambda(U)$ satisfies
+$$
+|W_\lambda(U)-cU^b|\le
+\frac{|H_\lambda(U,cU^b)-H_0(U,cU^b)|}{\inf|\partial_WH_\lambda|}\to0
+$$
+uniformly, also when $b=m$ and $c=0$. The implicit function theorem and differentiation on the zero set give
+$$
+\begin{aligned}
+W_\lambda'&=-H_{\lambda,U}/H_{\lambda,W},\\
+W_\lambda''&=-\frac{H_{\lambda,UU}+2H_{\lambda,UW}W_\lambda'
++H_{\lambda,WW}(W_\lambda')^2}{H_{\lambda,W}} .
+\end{aligned}
+$$
+Both derivatives converge uniformly. For $b>m$ we have $\delta\to0$, and for $b=m$ the only center in question
+has $c=0$. In either case $\delta W_\lambda''\to0$, so $|(A_\lambda+\delta W_\lambda)''|$ stays bounded below.
+Restrict to a slightly narrower strip and extend the data by zero. At a terminal vertex or ray choose $M$
+large enough to include the entire final strip in this neighborhood.
+
+It remains to justify $2B\le Q$ for \eqref{narrowbound}, or to provide an alternative estimate.
+\begin{itemize}
+\item On an edge ending at or above the diagonal and for $c\ne0$, let $r=\ord_0P_b\ge H$ and $D=\deg
+P_b$. Counting zeros of $P_b'$ at zero and at $c$, we get $B\le D-r+1\le N-H+1\le d/m+1\le Q/2$. Indeed,
+$b>m$, and \eqref{N} gives $N-H\le (1+1/m)d-H<d/m$ since $H>d$. On the terminal strip of a vertex or a ray,
+$c=0$ gives $B=H\le Q/2$.
+\item On a compact principal edge, at a zero one has $B\le H$ by adaptedness. At a nonzero critical
+value with $Q<12$, use Lemma~\ref{count}.
+\item At a nonzero critical value with $Q\ge12$ on the compact principal edge, write $w=W/U^a$. For
+fixed $w$ near $c$, the normalized curve converges smoothly to $(U,\widetilde c_* U^m,P_a(w)U^{n_a})$, where
+$\widetilde c_*$ is the nonzero leading coefficient on this side. We have $n_a\ge a\deg P_a>m$ and $|P_a(w)|$
+bounded below. The ratio of the third to the second component of the acceleration is
+$$
+\frac{n_a(n_a-1)P_a(w)}{m(m-1)\widetilde c_*}U^{n_a-m}.
+$$
+Its derivative stays away from zero uniformly on the patch, and $C^3$ convergence preserves the two bounds
+needed in \eqref{curve}. With $I_c$ a fixed bounded interval about $c$, Minkowski and Cauchy--Schwarz give
+$$
+\norm{\mathcal E g}_{12}
+\la\int_{I_c}\norm{U^a g(U,U^aw)}_{L^2_U}\,dw
+\la |I_c|^{1/2}\norm g_2 ,
+$$
+since the Jacobian $U^a$ is bounded above and below. Interpolation gives the desired $L^Q$ estimate.
+\end{itemize}
+Compactness supplies a finite cover for each window. Sum the restored estimates \eqref{edgepower} by
+\eqref{LP} in $x$.
+
+\subsection{The transitions}
+For $b<b'$ consecutive in the list let $(J,K)$ be the shared vertex, so $K\ge H>0$ and $n_b=J+bK$,
+$n_{b'}=J+b'K$. Set $u=2^{-j}U$, $v=2^{-k}W$. The parametrization \eqref{normal} now has
+$\delta=2^{mj-k}\le2^{-M}$ and
+$$
+G_{jk}(U,W)=2^{Jj+Kk}F(2^{-j}U,2^{-k}W)
+=F_{JK}U^JW^K+O_{C^2}(2^{-M}+2^{-j})
+$$
+on a fixed enlargement of $1\le U\le 2,\ 1\le |W|\le 2$ with both absolute values bounded away from zero.
+Indeed a Taylor monomial $(i,r)\ne(J,K)$ has factor $2^{-E}$, where $E=(i-J)j+(r-K)k$. More precisely,
+$$
+\begin{aligned}
+E&=(i+br-n_b)j+(r-K)(k-bj)\ge(r-K)M && (r>K),\\
+E&=(i+b'r-n_{b'})j+(K-r)(b'j-k)\ge(K-r)M && (r<K).
+\end{aligned}
+$$
+For $r=K$ the supporting inequality and $(i,r)\ne(J,K)$ give $i\ge J+1$, so $E\ge j$. For the Taylor remainder
+$R_L$ of order $L>J+b'K+2$ and $p+q\le2$, the chain rule gives
+$$
+\begin{aligned}
+2^{Jj+Kk}|\partial_U^p\partial_W^q[R_L(2^{-j}U,2^{-k}W)]|
+&\la 2^{Jj+Kk-pj-qk}2^{-(L+1-p-q)j}\\
+&\le 2^{-(L+1-J-b'K)j}.
+\end{aligned}
+$$
+Here $j\le k\le b'j$. Thus the remainder estimate is uniform in both indices.
+
+Since $|G_{jk}|,|\partial_WG_{jk}|\gtrsim1$, apply \eqref{nonstatbound} and interpolate. Set
+$\theta=(k-bj)/((b'-b)j)$ and $\omega(b)=(1+m+n_b)/Q-(1+b)/2$. The restored factor is
+$$
+2^{-(j+k)/2+((1+m+J)j+Kk)/Q}
+=2^{j[(1-\theta)\omega(b)+\theta\omega(b')]}\le1
+$$
+by \eqref{scale}. For the original outputs $T_{jk}$ we have $|u|\sim2^{-j},\quad |\ph|\sim2^{-Jj-Kk}$. Apply
+\eqref{LP} in $x$ to the sums over $k$, then in $t$ at fixed $j$. After removal of the common dilation
+$2^{-Jj}$ the indices $Kk$ are distinct since $K\ge1$. Disjointness of the data gives
+$$
+\left\|\sum_{j,k} T_{jk}\right\|_Q^2
+\la\sum_j\left\|\sum_k T_{jk}\right\|_Q^2
+\la\sum_{j,k}\norm{T_{jk}}_Q^2
+\la\norm f_2^2.
+$$
+All syntheses can be made first for finite sums. On a bounded input domain the data are integrable, so
+disjoint partial sums converge pointwise under extension. Fatou's lemma and the finite number of regions
+finish the proof of Theorem~\ref{main}.
+\subsection{Examples and limits of the argument}\label{examples}
+
+Set $v=y-u^2$ and $e(u)=\exp(-1/u^2)$, extended by zero at $u=0$. In all the examples below the initial
+polynomial is a nonzero multiple of $(y-u^2)^N$, so $d=2N/3$ by the linear change argument in
+Corollary~\ref{model}. The shear by $u^2$ is adapted. For the compact principal edges this follows by
+comparing the real root multiplicities with the diagonal distance. The remaining case has a horizontal
+principal ray. All displayed flat terms leave the Newton diagrams unchanged.
+
+\begin{example}[Real roots of the principal polynomial on just one side]
+Set $\ph=(v^2-u^5)^2+e(u)$. Then
+$$
+P_{5/2}^\pm(w)=(w^2\mp1)^2,\quad
+n_b=\min(4b,10),\quad
+Q/2=\frac{3+10}{1+5/2}=\frac{26}{7}.
+$$
+Only the positive side has real double roots. The full phase satisfies $\ph\ge e(u)>0$ for $u\ne0$ on either
+side.
+\end{example}
+
+\begin{example}[A transition ending in a horizontal ray]
+Set $\ph=v^6(v-u^3)+e(u)$. The edge $(0,7)$ to $(3,6)$ ends above the diagonal, so $H=6$ and
+$$
+n_b=\min(7b,3+6b),\quad
+\frac{3+n_b}{1+b}=
+\begin{cases}
+7-4/(1+b),&2\le b\le3,\\
+6,& b\ge3.
+\end{cases}
+$$
+At $b=3$, $c=0$ the scaling exponent vanishes and $Q=2B=12$. Any shear preserves the two distinct formal
+branches $0,u^3$, excluding a single power times a unit. The lowest term $y^7$ excludes the two tangent lines
+of Corollary~\ref{model} with $k>0$.
+\end{example}
+
+\begin{example}[The order bound at and above the curve exponent]
+For $N=7,8$ set
+$$
+\ph=u^{3N}-Nu^3v^{N-1}+(N-1)v^N+e(u).
+$$
+Here $a=3$, $H=3N/4$, and $Q/2=(3+3N)/4$. On the positive side the principal polynomial satisfies
+$$
+P(w)=1-Nw^{N-1}+(N-1)w^N,\quad
+P'(w)=N(N-1)w^{N-2}(w-1).
+$$
+It has a double root at $1$ with positive second derivative. Any correction of the formal branch $v=u^3$ by a
+flat term has $v/u^3\to1$, where $P$ is locally nonnegative. Thus the positive flat term prevents the required
+exact factorization. At $c=0$, $P(0)=1$ and $B=N-1$. For $N=7$ one has $2B=Q=12$. For $N=8$ one has
+$2B=14>Q=27/2$. In the latter case the strip estimate \eqref{narrowbound} of Subsection~\ref{narrow} alone
+does not reach the required exponent. Estimate \eqref{curve} in Subsection~\ref{torsion} supplies the missing
+range.
+\end{example}
+
+\begin{example}[A transition with zero scaling exponent throughout]
+Take $\ph=(v^2-u^5)^2(v^{13}+u^{39})+e(u)$. The vertices in the sheared coordinates are
+$(0,17),(10,13),(49,0)$. There is a formal double root at $b=5/2$ on the positive side. At $b=3$,
+$P_3^+=1+w^{13}$ and $H=49/4$. We have
+$$
+n_b=\min(17b,10+13b,49),\quad Q=26,\quad
+\frac{3+n_b}{1+b}=13\quad(5/2\le b\le3).
+$$
+Every block in the transition from $5/2$ to $3$ has scaling exponent zero. Its partial frequencies have sizes
+$2^{-j}$ and $2^{-10j-13k}$, as required by the two uses of \eqref{LP}.
+\end{example}
+
+\begin{remark}
+Without a formal multiple root the conclusion $N\ge B+1$ can fail even below $Q=12$. For $\ph=v^6+u^{18}$ one
+has $d=4$, $H=9/2$, $Q/2=21/4$ and $B=N=6$ at $c=0$. This analytic case is covered by the known theorem. It
+explains why Lemma~\ref{lift} precedes the degree argument.
+\end{remark}
+
+\noindent\textbf{AI disclosure.} The author used ChatGPT and Codex to explore proof strategies and assist
+in drafting and checking parts of the mathematical arguments. After reviewing and verifying the arguments
+in the final manuscript, the author takes full responsibility for its contents.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{BMV} S. Buschenhenke, D. M\"uller and A. Vargas, Partitions of flat one-variate functions and a Fourier
+restriction theorem for related perturbations of the hyperbolic paraboloid, J. Geom. Anal. {\bf 31} (2021),
+6941--6986.
+
+\vspace{-0.3cm}
+
+\bibitem{CS} S. Craig and B. Stovall, End-line Fourier restriction for hyperbolic surfaces in three dimensions,
+arXiv: 2611.17553v1.
+
+\vspace{-0.3cm}
+
+\bibitem{Drury} S.~W. Drury, Restrictions of Fourier transforms to curves, Ann. Inst. Fourier (Grenoble) {\bf
+35} (1985), no.~1, 117--123.
+
+\vspace{-0.3cm}
+
+\bibitem{Greenblatt} M. Greenblatt, Adapted coordinates in two dimensions and a proof of Puiseux's theorem,
+arXiv: 0807.2287v4.
+
+\vspace{-0.3cm}
+
+\bibitem{adapt} I.~A. Ikromov and D. M\"uller, On adapted coordinate systems, Trans. Amer. Math. Soc. {\bf 363}
+(2011), 2821--2848.
+
+\vspace{-0.3cm}
+
+\bibitem{adaptrest} I.~A. Ikromov and D. M\"uller, Uniform estimates for the Fourier transform of surface
+carried measures in $\R^3$ and an application to Fourier restriction, J. Fourier Anal. Appl. {\bf 17} (2011),
+1292--1332.
+
+\vspace{-0.3cm}
+
+\bibitem{IM1} I.~A. Ikromov and D. M\"uller, $L^p$--$L^2$ Fourier restriction for hypersurfaces in $\R^3$: Part
+I, arXiv: 1208.6090v2.
+
+\vspace{-0.3cm}
+
+\bibitem{IM2} I.~A. Ikromov and D. M\"uller, $L^p$--$L^2$ Fourier restriction for hypersurfaces in $\R^3$: Part
+II, arXiv: 1410.3298v1.
+
+\vspace{-0.3cm}
+
+\bibitem{book} I.~A. Ikromov and D. M\"uller, {\it Fourier restriction for hypersurfaces in three dimensions and
+Newton polyhedra}, Annals of Mathematics Studies, 194, Princeton University Press, Princeton, NJ, 2016.
+
+\vspace{-0.3cm}
+
+\bibitem{Li} J. Li, $L^2$ affine Fourier restriction theorems for smooth surfaces in $\R^3$, Indiana Univ. Math.
+J. {\bf 74} (2025), 507--537.
+
+\vspace{-0.3cm}
+
+\bibitem{LWW} W. Li, H. Wang and H. Wang, Stability of Fourier restriction for a class of finite type surfaces
+in $\R^3$, arXiv: 2610.31389v1.
+
+\vspace{-0.3cm}
+
+\bibitem{survey} D. M\"uller, Problems of harmonic analysis related to finite-type hypersurfaces in $\R^3$, and
+Newton polyhedra, in {\it Advances in analysis: the legacy of Elias M. Stein}, Princeton Mathematical Series,
+50, Princeton University Press, Princeton, NJ, 2014, 303--345.
+
+\vspace{-0.3cm}
+
+\bibitem{problem} D. M\"uller, Removal of Condition (R) for Fourier restriction to hypersurfaces in three
+dimensions, in L. Grafakos et al., Some problems in harmonic analysis, Section~6, arXiv: 1701.06637v1.
+
+\vspace{-0.3cm}
+
+\bibitem{Palle} L. Palle, Mixed norm Strichartz-type estimates for hypersurfaces in three dimensions, Math. Z.
+{\bf 297} (2021), 1529--1599.
+
+\vspace{-0.3cm}
+
+\bibitem{Seeger} A. Seeger, Book review: Fourier restriction for hypersurfaces in three dimensions and Newton
+polyhedra, Bull. Amer. Math. Soc. (N.S.) {\bf 57} (2020), 145--151.
+
+\vspace{-0.3cm}
+
+\bibitem{Stein} E.~M. Stein, {\it Harmonic analysis: real-variable methods, orthogonality, and oscillatory
+integrals}, Princeton Mathematical Series, 43, Princeton University Press, Princeton, NJ, 1993.
+
+\end{thebibliography}
+\end{document}

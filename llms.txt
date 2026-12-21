@@ -1,0 +1,13 @@
+# Sharp L^p–L^2 Fourier restriction estimates for smooth surfaces of finite type in R³
+
+> Sharp L^p to L^2 Fourier restriction for smooth finite-type surfaces in R^3 without Condition (R), including flat perturbations.
+
+Author: Ziming Wang. Preprint, 2026. The PDF matches the Zenodo deposit.
+
+## Paper
+- [Abstract and theorems](https://wzm924.github.io/fourier-restriction-finite-type-surfaces/)
+- [English and Chinese research summary](https://wzm924.github.io/fourier-restriction-finite-type-surfaces/paper.md)
+- [Full text PDF](https://wzm924.github.io/fourier-restriction-finite-type-surfaces/main.pdf)
+- [LaTeX source](https://wzm924.github.io/fourier-restriction-finite-type-surfaces/main.tex)
+- [Zenodo DOI](https://doi.org/10.5281/zenodo.25472510)
+- [BibTeX](https://wzm924.github.io/fourier-restriction-finite-type-surfaces/citation.bib)
